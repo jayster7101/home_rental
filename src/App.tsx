@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { House, MapPin, BedDouble, Bath, Maximize, Images, Plus, X, ChevronLeft, ChevronRight, Mail, Phone } from 'lucide-react'
+import { Analytics } from '@vercel/analytics/react'
 import { property as p } from './data/property'
 import './App.css'
 
@@ -77,5 +78,6 @@ Thank you!`
       </aside></div>
     </main><footer><div className="wrap footer"><a className="brand" href="#">{p.brand}<span>.</span></a><span>HOME FOR RENT</span><span>© {new Date().getFullYear()} {p.brand}</span></div></footer>
     <dialog ref={dialog} aria-labelledby="gallery-title" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}} onKeyDown={e=>{if(e.key==='ArrowLeft'){e.preventDefault();next(-1)}if(e.key==='ArrowRight'){e.preventDefault();next(1)}}}><div className="dialog-head"><h2 id="gallery-title">{p.photos[active].label} <small>{active+1} / {p.photos.length}</small></h2><button className="icon-button" aria-label="Close gallery" onClick={()=>dialog.current?.close()}><X/></button></div><Photo photo={p.photos[active]} big/><div className="dialog-controls"><button className="button" onClick={()=>next(-1)}><ChevronLeft size={18}/>Previous</button><button className="button" onClick={()=>next(1)}>Next<ChevronRight size={18}/></button></div></dialog>
+    <Analytics />
   </>
 }
